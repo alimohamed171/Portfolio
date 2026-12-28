@@ -4,6 +4,7 @@ import {
   roles,
   education,
   skills,
+  contact,
   project,
   github,
   linkedin,
@@ -46,12 +47,14 @@ export default function Home() {
         <a className="logo" href="#" aria-label="Ali Mohamed home">
           AM<i>.</i>
         </a>
-        <nav className="flex gap-8 max-sm:hidden">
-          {["About", "Projects", "Experience", "Education"].map((t) => (
-            <a key={t} href={"#" + t.toLowerCase()}>
-              {t}
-            </a>
-          ))}
+        <nav className="flex gap-5 max-md:hidden">
+          {["About", "Skills", "Projects", "Experience", "Education"].map(
+            (t) => (
+              <a key={t} href={"#" + t.toLowerCase()}>
+                {t}
+              </a>
+            ),
+          )}
         </nav>
         <a className="outlineBtn" href="#contact">
           Get in touch　
@@ -61,7 +64,7 @@ export default function Home() {
       <main id="main">
         <div className="hero">
           <div>
-            <small>Java Backend Engineer</small>
+            <small>Java Backend Engineer · {contact.location}</small>
             <h1>
               Ali Mohamed
               <br />
@@ -90,8 +93,17 @@ export default function Home() {
               request feels to the person holding the phone. That perspective
               shapes how I design APIs, handle errors and test backend services.
             </p>
-            <h3>Skills</h3>
-            <Tags items={skills} />
+          </div>
+        </section>
+        <section id="skills">
+          <h2>Skills</h2>
+          <div className="grid md:grid-cols-2 gap-5">
+            {Object.entries(skills).map(([title, items]) => (
+              <div className="skillGroup" key={title}>
+                <h3>{title}</h3>
+                <Tags items={items} />
+              </div>
+            ))}
           </div>
         </section>
         <section id="projects">
@@ -120,7 +132,16 @@ export default function Home() {
         <section id="contact">
           <small>Contact</small>
           <h2>Let’s connect.</h2>
-          <div className="flex gap-7">
+          <address className="flex flex-wrap gap-x-7 gap-y-2 items-center mb-7 not-italic">
+            <span>{contact.location}</span>
+            <a
+              className="link text-xl"
+              href={"tel:" + contact.phone.replaceAll(" ", "")}
+            >
+              {contact.phone}
+            </a>
+          </address>
+          <div className="flex flex-wrap gap-7">
             <a className="primary" href={linkedin}>
               LinkedIn　
               <span className="arrow" aria-hidden="true" />

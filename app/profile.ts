@@ -105,17 +105,41 @@ export const education = [
     "My graduation project, Maskany, manages university housing, from admissions and room assignments to meal requests.",
   ],
 ];
-export const skills = [
-  "Java",
-  "Spring Boot",
-  "Spring Security",
-  "Hibernate",
-  "REST",
-  "PostgreSQL",
-  "MySQL",
-  "RabbitMQ",
-  "Docker",
-  "JUnit 5",
-  "Mockito",
-  "Kotlin",
-];
+export const contact = { location: "Cairo, Egypt", phone: "+20 128 727 2445" };
+export const skills = {
+  "Java backend": [
+    "Spring Core",
+    "Spring Boot",
+    "Spring MVC",
+    "Spring Data JPA",
+    "Spring Security",
+    "Spring AOP",
+    "Jakarta EE",
+    "Hibernate",
+  ],
+  "Programming & design": [
+    "Java",
+    "Kotlin",
+    "Object-oriented programming",
+    "Data structures & algorithms",
+    "Design patterns",
+    "Microservices",
+  ],
+  "APIs & networking": ["REST APIs", "SOAP", "Socket programming"],
+  Databases: ["MySQL", "PostgreSQL", "MongoDB"],
+  "Testing & teamwork": [
+    "JUnit 5",
+    "Mockito",
+    "Unit testing",
+    "Agile",
+    "Scrum",
+  ],
+  "Tools & infrastructure": [
+    "Git",
+    "GitHub",
+    "Apache Tomcat",
+    "Maven",
+    "Docker",
+    "RabbitMQ",
+  ],
+};

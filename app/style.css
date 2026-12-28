@@ -351,3 +351,16 @@ footer {
   transform: rotate(-45deg);
   background: currentColor;
 }
+.skillGroup {
+  border: 1px solid var(--line);
+  padding: clamp(16px, 2vw, 30px);
+  border-radius: 16px;
+  background: linear-gradient(130deg, #38101f66, #171315);
+}
+.skillGroup h3 {
+  font-size: clamp(24px, 2.3vw, 30px);
+  color: var(--color-gold);
+}
+.skillGroup li {
+  max-width: 100%;
+}
