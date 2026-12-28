@@ -1,3 +1,4 @@
+import Image from "next/image";
 import {
   apps,
   roles,
@@ -53,7 +54,8 @@ export default function Home() {
           ))}
         </nav>
         <a className="outlineBtn" href="#contact">
-          Get in touch　↗
+          Get in touch　
+          <span className="arrow" aria-hidden="true" />
         </a>
       </header>
       <main id="main">
@@ -93,7 +95,7 @@ export default function Home() {
           </div>
         </section>
         <section id="projects">
-          <h2>Selected work</h2>
+          <h2>Projects</h2>
           <article className="feature">
             <div>
               <small>Backend project</small>
@@ -101,7 +103,7 @@ export default function Home() {
               <p>{project.description}</p>
               <Tags items={project.stack} />
               <a className="link" href={project.url}>
-                View repository ↗
+                View repository <span className="arrow" aria-hidden="true" />
               </a>
             </div>
             <div className="checks">
@@ -111,21 +113,7 @@ export default function Home() {
               ))}
             </div>
           </article>
-          <h3>Android apps</h3>
-          <p>Explore the apps on Google Play.</p>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            {apps.map(([name, id]) => (
-              <a
-                className="app"
-                key={id}
-                href={"https://play.google.com/store/apps/details?id=" + id}
-              >
-                <bdi>{name}</bdi>
-                <span aria-hidden>↗</span>
-                <span className="sr-only"> on Google Play</span>
-              </a>
-            ))}
-          </div>
+          <AppProjects />
         </section>
         <Timeline title="Experience" items={roles} />
         <Timeline title="Education" items={education} />
@@ -134,14 +122,96 @@ export default function Home() {
           <h2>Let’s connect.</h2>
           <div className="flex gap-7">
             <a className="primary" href={linkedin}>
-              LinkedIn　↗
+              LinkedIn　
+              <span className="arrow" aria-hidden="true" />
             </a>
             <a className="link" href={github}>
-              GitHub ↗
+              GitHub <span className="arrow" aria-hidden="true" />
             </a>
           </div>
         </section>
       </main>
     </>
+  );
+}
+function AppProjects() {
+  return (
+    <div className="cases">
+      {apps.map((app) => (
+        <article className="case" key={app.id}>
+          <div className="showcase">
+            {app.images.map((index, i) => (
+              <Image
+                key={i}
+                src={
+                  "/apps/" +
+                  ((i === 1 && app.driver) || app.id) +
+                  index +
+                  ".webp"
+                }
+                alt={app.name + " — " + app.alt[i]}
+                width={300}
+                height={592}
+                unoptimized
+              />
+            ))}
+          </div>
+          <div className="caseBody">
+            <div className="flex gap-4 items-center">
+              <Image
+                src={"/apps/" + app.id + ".webp"}
+                width={58}
+                height={58}
+                alt=""
+                unoptimized
+              />
+              <div>
+                <small>{app.category}</small>
+                <h3>{app.name}</h3>
+              </div>
+            </div>
+            <p>{app.summary}</p>
+            {app.work && (
+              <div className="role">
+                <strong>{app.role}</strong>
+                <p>{app.work}</p>
+              </div>
+            )}
+            <div className="flex gap-5 flex-wrap">
+              {[app.id, app.driver].map(
+                (id, i) =>
+                  id && (
+                    <a
+                      key={id}
+                      className="link"
+                      aria-label={
+                        app.name +
+                        (app.driver ? (i ? " driver" : " rider") : "") +
+                        " on Google Play"
+                      }
+                      href={
+                        "https://play.google.com/store/apps/details?id=" + id
+                      }
+                    >
+                      {app.driver
+                        ? i
+                          ? "Driver app"
+                          : "Rider app"
+                        : "Google Play"}{" "}
+                      <span className="arrow" aria-hidden="true" />
+                    </a>
+                  ),
+              )}
+              {app.website && (
+                <a className="link" href={app.website}>
+                  Website <span className="arrow" aria-hidden="true" />
+                </a>
+              )}
+            </div>
+            <footer>Google Play images · {app.publisher}</footer>
+          </div>
+        </article>
+      ))}
+    </div>
   );
 }

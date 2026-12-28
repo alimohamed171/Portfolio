@@ -130,7 +130,7 @@ figure {
   margin: 0 16px 16px 0;
 }
 figure:before,
-img {
+figure img {
   border-radius: 48% 48% 14px 14px / 40% 40% 14px 14px;
 }
 figure:before {
@@ -139,7 +139,7 @@ figure:before {
   inset: 16px -16px -16px 16px;
   border: 1px solid var(--color-gold);
 }
-img {
+figure img {
   position: relative;
   width: 100%;
   aspect-ratio: 4/5;
@@ -253,4 +253,101 @@ li {
     transition: none !important;
     transform: none !important;
   }
+}
+.cases {
+  display: grid;
+  gap: 32px;
+}
+.case {
+  display: grid;
+  grid-template-columns: 46% 1fr;
+  background: #171315;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+}
+.caseBody {
+  align-self: center;
+  padding: clamp(24px, 4vw, 54px);
+}
+.caseBody img {
+  border-radius: 14px;
+}
+.caseBody small:before {
+  display: none;
+}
+.caseBody h3 {
+  margin: 5px 0 0;
+  font-size: 40px;
+}
+.caseBody p {
+  margin: 18px 0;
+  font-size: 17px;
+}
+.role {
+  border-left: 2px solid var(--color-wine);
+  padding-left: 18px;
+  margin: 24px 0;
+}
+.role p {
+  margin: 4px 0;
+  font-size: 16px;
+}
+footer {
+  margin-top: 24px;
+  font-size: 13px;
+  color: #b3a7ad;
+}
+.showcase {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4%;
+  background: radial-gradient(ellipse at 35% 40%, #91324c, #300d1a);
+  padding: 52px 0;
+}
+.showcase img {
+  width: 39%;
+  height: auto;
+  border-radius: 14px;
+  box-shadow: 0 18px 30px #12030a66;
+}
+.showcase img:first-child {
+  translate: 0 -14px;
+}
+.showcase img:last-child {
+  translate: 0 14px;
+}
+@media (max-width: 850px) {
+  .case {
+    grid-template-columns: 1fr;
+  }
+  .showcase img {
+    max-width: 190px;
+  }
+  .caseBody small {
+    font-size: 10px;
+  }
+  .caseBody h3 {
+    font-size: 32px;
+  }
+}
+.arrow {
+  display: inline-block;
+  width: 0.68em;
+  height: 0.68em;
+  border-top: 1.5px solid;
+  border-right: 1.5px solid;
+  position: relative;
+}
+.arrow:after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 130%;
+  height: 1.5px;
+  transform-origin: right top;
+  transform: rotate(-45deg);
+  background: currentColor;
 }

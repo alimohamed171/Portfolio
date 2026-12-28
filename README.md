@@ -7,3 +7,7 @@ Edit app/profile.ts for projects, Play package IDs, skills, timeline and profile
 Check narrow phone, tablet and desktop views, keyboard focus, reduced motion, section links, the downloaded PDF and all external destinations.
 
 Keep changes on development. Confirm the GitHub destination and production branch before pushing. For a preview, authenticate with Vercel, confirm the team and project with `vercel link`, then run `vercel deploy` without production flags. Check the returned preview URL and download. Do not use temporary deployment or promote before owner approval. After approval merge into the configured production branch and verify its Git deployment, or run `vercel deploy --prod` from the approved merged revision if Git deployment is disabled.
+
+## App photography and credits
+
+The project cards use official store artwork, owned by each respective publisher. For each entry in app/profile.ts, the source is https://play.google.com/store/apps/details?id= followed by the exact id or driver package. Files under public/apps use that package name, with a zero-based screenshot number before .webp or no number for the icon. Update the publisher credit, alt text, product summary and personal contribution independently. MeGo latency refers to the migrated flow as reported by the engineer, not an independent benchmark.

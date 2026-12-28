@@ -14,12 +14,68 @@ export const project = {
   ],
 };
 export const apps = [
-  ["Goalngo", "com.goalngo_tech.goalngo"],
-  ["Wajad وجد", "com.wajad_app"],
-  ["التكسي الوطني", "com.nationaltaxi"],
-  ["التكسي الوطني كابتن", "com.bob.nationaltaxi_driver"],
-  ["Diva", "com.lol.diva"],
-  ["ميجو - MeGo", "com.megoo.mego_mobile"],
+  {
+    name: "MeGo",
+    publisher: "Triple Agency",
+    id: "com.megoo.mego_mobile",
+    category: "Transportation & logistics",
+    summary:
+      "MeGo brings transportation and logistics services together in one app for Cairo.",
+    role: "Full-stack development",
+    work: "I fixed AWS and authentication issues and added advance ride booking. After migrating from Redis to Firebase, I measured response times below 4 ms for the migrated flow.",
+    images: [0, 1],
+    alt: ["MeGo account and trip overview", "Services in the MeGo app"],
+  },
+  {
+    name: "Taxi Watani",
+    publisher: "Bareeq Company",
+    id: "com.nationaltaxi",
+    driver: "com.bob.nationaltaxi_driver",
+    category: "Ride booking",
+    summary:
+      "Riders can book and track a taxi. Drivers use a companion app to receive requests and manage trips.",
+    role: "Android development",
+    work: "I worked on the Android apps for both riders and drivers.",
+    images: [1, 1],
+    alt: ["Rider destination picker", "Driver availability map"],
+  },
+  {
+    name: "Goalngo",
+    publisher: "Goalngo Technologies Co.",
+    id: "com.goalngo_tech.goalngo",
+    website: "https://www.goalngo.com/",
+    category: "Football recruitment",
+    summary:
+      "A football network where scouts and clubs can discover players and connect with talent.",
+    role: "Android & backend",
+    work: "I worked on the Android app, maintained the backend and fixed backend issues affecting the AI feature.",
+    images: [0, 1],
+    alt: ["Goalngo welcome screen", "Football network search"],
+  },
+  {
+    name: "Wajad",
+    publisher: "Wajad Platform",
+    id: "com.wajad_app",
+    category: "Education",
+    summary:
+      "An Arabic learning platform that brings study materials together for students.",
+    role: "Android releases",
+    work: "I published updates to the Android app on Google Play.",
+    images: [0, 1],
+    alt: ["Wajad introduction", "Wajad subjects and lessons"],
+  },
+  {
+    name: "Diva",
+    role: "Android development",
+    work: "I contributed to the Android app for Diva’s marketplace.",
+    publisher: "Ammar Atallah",
+    id: "com.lol.diva",
+    category: "Shopping",
+    summary:
+      "A marketplace for Egyptian brands, with personalized recommendations and product browsing.",
+    images: [0, 1],
+    alt: ["Diva recommendations", "Product search and filters"],
+  },
 ];
 export const roles = [
   [
