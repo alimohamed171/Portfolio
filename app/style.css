@@ -1,0 +1,256 @@
+@import "tailwindcss";
+@theme {
+  --color-wine: #941e40;
+  --color-gold: #edc78d;
+  --color-ink: #0d0b0c;
+  --color-paper: #fff6ea;
+}
+:root {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  --line: #ffffff22;
+}
+body {
+  background:
+    radial-gradient(ellipse 66% 760px at 83% 290px, #5e1027, transparent),
+    var(--color-ink);
+  color: var(--color-paper);
+  font:
+    16px/1.6 Arial,
+    sans-serif;
+}
+header,
+main {
+  width: min(86%, 1160px);
+  margin: auto;
+}
+header {
+  height: 96px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.logo,
+h1,
+h2,
+h3 {
+  font-family: Georgia, serif;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+}
+.logo {
+  font-size: 34px;
+  letter-spacing: -0.1em;
+}
+i,
+em,
+small,
+.link,
+.app span {
+  color: var(--color-gold);
+}
+a {
+  transition:
+    background 0.25s,
+    color 0.25s,
+    transform 0.25s;
+}
+a:hover {
+  color: var(--color-gold);
+  transform: translateY(-2px);
+}
+:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 5px;
+}
+.primary,
+.outlineBtn,
+.app {
+  border: 1px solid #edc78d77;
+  padding: 10px 20px;
+  border-radius: 8px;
+}
+.primary {
+  background: var(--color-wine);
+  border-color: #bc4562;
+  padding: 14px 24px;
+  color: white;
+}
+.primary:hover,
+.app:hover {
+  background: #781734;
+  color: white;
+}
+.hero,
+.feature,
+.split {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 6%;
+}
+.hero {
+  padding: clamp(64px, 8vw, 122px) 0 10vw;
+}
+small {
+  font: 600 12px/1.5 monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+small:before {
+  content: "";
+  width: 36px;
+  height: 1px;
+  background: currentColor;
+}
+h1 {
+  font-size: clamp(56px, 7.25vw, 99px);
+  margin: 26px 0;
+}
+p {
+  color: #c9bfc1;
+  max-width: 54ch;
+  margin: 14px 0 30px;
+  font-size: 18px;
+  line-height: 1.7;
+}
+.hero p {
+  max-width: 44ch;
+}
+.cv,
+.link {
+  border-bottom: 1px solid #edc78d88;
+  padding: 6px 0;
+  align-self: center;
+}
+figure {
+  position: relative;
+  margin: 0 16px 16px 0;
+}
+figure:before,
+img {
+  border-radius: 48% 48% 14px 14px / 40% 40% 14px 14px;
+}
+figure:before {
+  content: "";
+  position: absolute;
+  inset: 16px -16px -16px 16px;
+  border: 1px solid var(--color-gold);
+}
+img {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+}
+section {
+  padding: 80px 0;
+  border-top: 1px solid var(--line);
+}
+h2 {
+  font-size: clamp(44px, 5vw, 72px);
+  margin-bottom: 40px;
+}
+h3 {
+  font-size: 34px;
+  margin-bottom: 18px;
+}
+.split {
+  grid-template-columns: 1fr 2fr;
+  align-items: start;
+  padding-block: 30px;
+}
+section.split {
+  padding-block: 80px;
+}
+.split p:first-child {
+  margin-top: 0;
+}
+li {
+  font-size: 14px;
+  background: #ffffff08;
+  border: 1px solid var(--line);
+  padding: 6px 14px;
+  border-radius: 99px;
+}
+.feature,
+#contact {
+  padding: 5%;
+  background: linear-gradient(120deg, #450f20, #191416);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  margin-bottom: 52px;
+}
+.feature h3,
+#contact h2 {
+  margin-top: 22px;
+}
+.feature a {
+  display: inline-block;
+  margin-top: 26px;
+}
+.checks {
+  padding: 28px;
+  border-radius: 12px;
+  background: #09070899;
+}
+.checks div {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.app {
+  display: flex;
+  justify-content: space-between;
+  padding: 18px;
+  border-color: var(--line);
+}
+@media (max-width: 800px) {
+  .hero,
+  .split,
+  .feature {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .hero {
+    gap: 52px;
+    padding: 56px 0;
+  }
+  figure {
+    width: min(92%, 380px);
+    margin: auto auto 18px;
+  }
+  h1 {
+    font-size: 13vw;
+  }
+  section,
+  section.split {
+    padding: 48px 0;
+  }
+  p {
+    font-size: 16px;
+  }
+  h2 {
+    margin-bottom: 20px;
+  }
+  .primary {
+    padding: 12px 14px;
+  }
+  header {
+    height: 78px;
+  }
+  .hero a {
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+  *,
+  figure {
+    transition: none !important;
+    transform: none !important;
+  }
+}
